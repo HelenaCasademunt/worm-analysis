@@ -13,7 +13,11 @@ released data, and contains the preprocessing that turns the released raw
 fluorescence traces into the traces the analyses use, so that it can be rerun
 with other settings. It does not contain the plotting code, nor the tracking
 and signal extraction that produced the raw traces from the videos. The
-tracking software is published separately: [link to the tracking GUI].
+neuron tracking used software adapted from
+[targettrack](https://github.com/rahi-lab/targettrack) (Park et al., *Automated
+neuron tracking inside moving and deforming C. elegans using deep learning and
+targeted augmentation*, Nature Methods 2024,
+[doi:10.1038/s41592-023-02096-3](https://doi.org/10.1038/s41592-023-02096-3)).
 
 ## Installation
 
@@ -28,7 +32,7 @@ pandas 2.2.
 
 ## Data
 
-Download the data archive from [data repository — link to be added] and unzip it
+The data will be released upon publication, as a zip archive to unzip
 into `data/`. [data/README.md](data/README.md) describes the folder layout and
 every field of the files. To keep the data elsewhere, set
 `WORM_ANALYSIS_DATA=/path/to/data`. Results are written to `results/`; change

@@ -1,7 +1,7 @@
 # Data
 
-The data are distributed separately from the code (as a zip archive on
-[data repository — link to be added]). Unzip the archive here, so that this
+The data are distributed separately from the code, as a zip archive that
+will be released upon publication. Unzip the archive here, so that this
 folder contains:
 
 ```

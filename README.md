@@ -2,7 +2,7 @@
 
 Analysis code for
 
-> Casademunt H. et al., *[paper title]*, [journal, year]. DOI: [paper DOI]
+> Casademunt H. et al., *Brain-wide representations of olfactory behavior in* C. elegans
 
 Whole-brain calcium imaging of *C. elegans* navigating odor gradients (41
 freely moving worms) and of immobilized worms receiving odor pulses in a
@@ -18,7 +18,7 @@ tracking software is published separately: [link to the tracking GUI].
 ## Installation
 
 ```bash
-git clone https://github.com/[user]/worm-analysis
+git clone https://github.com/HelenaCasademunt/worm-analysis
 cd worm-analysis
 pip install -e .        # numpy, scipy, pandas, scikit-learn, joblib
 ```
@@ -104,10 +104,6 @@ scripts/           one script per figure
 preprocessing/     raw traces -> preprocessed traces, with adjustable settings
 data/              place the unzipped data here (see data/README.md)
 ```
-
-## Citation
-
-Please cite the paper above and the data record [DOI to be added].
 
 ## License
 

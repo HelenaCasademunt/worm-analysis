@@ -1,0 +1,31 @@
+# Data are distributed separately (see data/README.md)
+data/*
+!data/README.md
+
+# Outputs of the analysis scripts, data archive
+results/
+worm-analysis-data.zip*
+
+# Old draft kept locally, not part of the repository
+_previous_draft_2026-09/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# reprocessed data folders and their results (preprocessing/)
+/data_*/
+/results_*/
+
+# Lab-only provenance scripts (need internal data), kept locally
+/export/
+/validation/

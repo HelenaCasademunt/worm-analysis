@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "worm-analysis"
+version = "0.1.0"
+description = "Analysis code for whole-brain imaging of freely moving and immobilized C. elegans (Casademunt et al.)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Helena Casademunt" }]
+dependencies = [
+    "numpy>=1.21",
+    "scipy>=1.7",
+    "pandas>=1.3",
+    "scikit-learn>=1.0",
+    "joblib",
+]
+
+[project.optional-dependencies]
+# only for rerunning the freely moving preprocessing with TMAC (preprocessing/)
+preprocessing = [
+    "torch",
+    "tmac @ git+https://github.com/Nondairy-Creamer/tmac.git",
+]
+
+[tool.setuptools]
+packages = ["worm_analysis"]
+
+[tool.setuptools.package-data]
+worm_analysis = ["neuron_ids.csv"]

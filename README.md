@@ -13,11 +13,10 @@ released data, and contains the preprocessing that turns the released raw
 fluorescence traces into the traces the analyses use, so that it can be rerun
 with other settings. It does not contain the plotting code, nor the tracking
 and signal extraction that produced the raw traces from the videos. The
-neuron tracking used software adapted from
-[targettrack](https://github.com/rahi-lab/targettrack) (Park et al., *Automated
-neuron tracking inside moving and deforming C. elegans using deep learning and
+neuron tracking used software adapted from Park et al., *Automated neuron
+tracking inside moving and deforming C. elegans using deep learning and
 targeted augmentation*, Nature Methods 2024,
-[doi:10.1038/s41592-023-02096-3](https://doi.org/10.1038/s41592-023-02096-3)).
+[doi:10.1038/s41592-023-02096-3](https://doi.org/10.1038/s41592-023-02096-3).
 
 ## Installation
 

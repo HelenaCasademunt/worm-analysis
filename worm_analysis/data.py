@@ -10,9 +10,8 @@ Immobilized worms
     ``data/immobilized/<strain>/data_<name>.npy``, one dict per worm, with
     per-run lists. ``traces`` are debleached and z-scored per run.
 
-The worm objects expose the same attribute names as the classes the paper
-figures were made with, so the analysis code in this package reads like the
-original.
+The worm objects expose the data-file keys as attributes (``worm.activity``,
+``worm.speed``, ...).
 """
 import os
 
@@ -24,7 +23,7 @@ from .neuron_ids import guesses_map, is_raw_label
 # ---------------------------------------------------------------------------
 # Datasets used in the paper. The order matters for a few analyses (e.g. the
 # frame interval used by the bearing analysis is taken from the first worm),
-# so it is fixed here (it is the order of the lab's dataset spreadsheet).
+# so it is fixed here.
 # ---------------------------------------------------------------------------
 FREELY_MOVING_WORMS = [
     '2023_08_21_14', '2023_08_28_3', '2023_09_15_4', '2023_09_18_4-6', '2023_09_18_8',

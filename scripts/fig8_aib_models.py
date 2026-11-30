@@ -6,7 +6,7 @@ ElasticNet), scores the fits within worms (held-out data) and across worms
 See worm_analysis/aib_model.py for the model definition.
 
 Results are saved to results/fig8_aib/aib_linear_model_fit_results_<dataset>.pkl
-(same keys as the files the figures were drawn from) and, with --convolution,
+and, with --convolution,
 results/fig8_aib/aib_convolution_model_fit_results.pkl.
 
 Usage:

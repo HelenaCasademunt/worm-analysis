@@ -383,7 +383,7 @@ def heading_samples(worm):
       'head_vs_start'  head direction (wormang + headang) relative to the initial
                        direction to the odor
       'head'           raw head direction (no-odor controls)
-    Odor-relative entries are pre-wrapped to [-pi, pi) as in the figure code.
+    Odor-relative entries are wrapped to [-pi, pi).
     """
     valid = np.isfinite(worm.trajectory_angle)
     initial = np.arctan2(-worm.positions[0, 1], -worm.positions[0, 0])

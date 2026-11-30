@@ -71,7 +71,7 @@ def collect():
 
 
 def report(t):
-    """Print the statistics; returns them in a dict (also used by the validation script)."""
+    """Print the statistics; returns them in a dict."""
     R = {}
     rev, pir, fwd, seg = t['rev'], t['pir'], t['fwd'], t['seg']
     for df in (rev, pir, fwd, seg, t['plen']):

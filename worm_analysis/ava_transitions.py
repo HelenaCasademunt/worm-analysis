@@ -105,7 +105,7 @@ def transition_rates(processed, extrema_dict, stimulus=TARGET_STIMULUS):
             counts, events = per_recording_counts(processed, extrema_dict, indices, tt, cond)
             data[tt, cond] = (counts, events * TIME_BUFFER, events)
 
-    # bootstrap over recordings (same random sequence as the figure code)
+    # bootstrap over recordings (fixed seed and order, for reproducible numbers)
     np.random.seed(BOOTSTRAP_SEED)
     order = [('forward', 'test'), ('forward', 'control'), ('backward', 'test'), ('backward', 'control')]
     boot = {k: np.empty(N_BOOTSTRAP) for k in order}

@@ -43,10 +43,7 @@ Three dataset families, fit independently (nothing is transferred between them):
                     average (same duration as 11 samples at the NeuroPAL frame rate).
 
 ``time_lookup`` (immobilized) maps each worm to the times of the samples used
-for the AVA-only fit (AIB & AVA finite). The original NeuroPAL script built it with
-a stricter mask (all candidate neurons finite) that did not match the fitted
-samples for 4 worms; the ADS1046 script already used the AIB & AVA mask, which
-is used here for both.
+for the AVA-only fit (AIB & AVA finite).
 
 A difference-of-exponentials convolution model (``run_convolution_model``) is
 fit to the freely moving data as a comparison.
@@ -528,7 +525,7 @@ def _pair_prediction(cond, r_source, r_target):
 
 
 def run_linear_pipeline(family, verbose=True):
-    """Fit all models for one dataset family; returns the result dict (same keys as the paper pkls)."""
+    """Fit all models for one dataset family; returns the result dict."""
     grouped = isinstance(family, FreelyMovingFamily)
     say = print if verbose else (lambda *a, **k: None)
     say(f'[{family.name}] {len(family.worms)} worms have {family.target} and {family.base}')
@@ -693,7 +690,7 @@ def run_linear_pipeline(family, verbose=True):
         'base_label': family.label(family.base),
         'trace_data': trace_data,
         'best_transfer_traces': best_transfer_traces,
-        # not in the original pkls: rankings for reporting
+        # rankings for reporting
         'rankings': rankings,
         'best_second': best_second,
     }
@@ -804,7 +801,7 @@ def run_convolution_model(family, verbose=True):
     """Convolution-model comparison (freely moving): AVA-only, shared and independent kernels.
 
     The shared kernel is the median (alpha1, alpha2) of the per-worm AVA-only fits.
-    Returns a dict with the keys of the original pkl (corr_data, plot_entries, ...).
+    Returns a dict (corr_data, plot_entries, ...).
     """
     import matplotlib
     tab10 = matplotlib.colormaps['tab10']
@@ -869,7 +866,6 @@ def run_convolution_model(family, verbose=True):
         'STIM_GROUPS': STIM_GROUPS,
         'aib_label': get_neuron_id_label(family.target),
         'base_label': get_neuron_id_label(family.base),
-        # not in the original pkl
         'median_alpha_per_frame': (median_alpha1, median_alpha2),
         'median_dt': median_dt,
         'rankings': {'shared': stats_shared, 'indep': stats_indep},

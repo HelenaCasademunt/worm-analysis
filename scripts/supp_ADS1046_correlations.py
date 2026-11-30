@@ -1,18 +1,17 @@
 """Supplement: correlation analyses repeated with the ADS1046 immobilized worms.
 
-Analyses (paper_figures/ADS1046_immobilized in the lab code), each run twice:
+Analyses, each run twice:
 without (main) and with ("_with_unguessed") atlas labels that have no identity guess.
   1. average matrices FM | NeuroPAL | ADS1046 on the three-way common set, with
      immobilized behavior rows and orders (FM, NeuroPAL); FM vs ADS1046 on their
-     own common set (correlation_matrices_ADS1046.py)
+     own common set
   2. distances within / between FM, NeuroPAL, ADS1046 with all Mann-Whitney U
-     tests (correlation_matrix_distances_ADS1046.py)
+     tests
   3. FM corr(speed) vs -corr(AVA) for NeuroPAL and ADS1046: three-way neuron set,
      per-neuron Mann-Whitney U, 2D scatter means
-     (behavior_boxplots_stimulus_ADS1046.py, scatter_2d_colormap_ADS1046.py)
 Run once:
-  4. PCA cumulative variance, FM | NeuroPAL | ADS1046 (cumulative_variance_explained_ADS1046.py)
-  5. NeuroPAL average vs individual ADS1046 worms (corr_neuropal_avg_vs_ads_individuals.py)
+  4. PCA cumulative variance, FM | NeuroPAL | ADS1046
+  5. NeuroPAL average vs individual ADS1046 worms
 
 Outputs go to results/supp_ADS1046/.
 """

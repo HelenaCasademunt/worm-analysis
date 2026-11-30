@@ -45,7 +45,7 @@ placeholder point.
 | `odor_time` | float | time (s) at which the odor was placed, relative to the start of the recording (negative) |
 | `time`, `T`, `D` | (T,), int, int | time (s); number of frames; z planes |
 | `neuron_names` | (N,) str | raw labels (see above) |
-| `point_trim_index` | int | N (the internal arrays were padded; cut here) |
+| `point_trim_index` | int | N, the number of points (columns) |
 | `raw_traces` | (2, T, N) | raw fluorescence: [0] reference (red) channel, [1] GCaMP channel |
 | `background` | (2, T, N) | background fluorescence profile of the imaging field at each point's position (the raw traces are divided by it) |
 | `bleach_params` | (2, N, 3) | bleaching curve a·exp(b·t) + c used to debleach each channel and point (a, b, c) |

@@ -88,10 +88,10 @@ the other neurons in that worm.
 ## Edge padding
 
 Many neurons are first tracked a few frames after the recording starts, or
-last tracked a few frames before it ends (up to ~90 frames). The original
-code was meant to pad these stretches with each neuron's own first / last
-value, but it reuses the padding values of the first column, the placeholder
-point, which is 0. So in the released `traces` these stretches are 0, and TMAC
+last tracked a few frames before it ends (up to ~90 frames). The released
+traces were meant to pad these stretches with each neuron's own first / last
+value, but the padding values of the first column, the placeholder point,
+were reused for every neuron, and these are 0. So in the released `traces` these stretches are 0, and TMAC
 and the first-PC removal turn them into ordinary-looking values in `activity`.
 
 This is kept as the default so that the released data are reproduced. The

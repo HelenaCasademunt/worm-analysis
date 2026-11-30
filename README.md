@@ -110,4 +110,4 @@ data/              place the unzipped data here (see data/README.md)
 
 ## License
 
-Code: MIT (see `LICENSE`). Data: see the data repository record.
+Code: MIT (see `LICENSE`). Data: to be released upon publication.

@@ -1,17 +1,14 @@
 """Figs. 4-5: correlation structure in freely moving vs immobilized (NeuroPAL) worms.
 
-Analyses (paper_figures/fig4_5_correlations in the lab code):
+Analyses:
   1. average correlation matrices on the common neuron set, all freely moving
      worms / each stimulus / NeuroPAL, with behavior rows and clustering orders
-     (correlation_matrices.py)
   2. distances between worms' matrices: FM within, NeuroPAL within, FM vs NeuroPAL,
-     Mann-Whitney U (correlation_matrix_distances.py)
+     Mann-Whitney U
   3. the same by stimulus, and odor / odor-vs-none / NeuroPAL / FM-vs-NeuroPAL
-     (correlation_matrix_distances_by_stimulus.py)
   4. per-neuron FM corr(speed) (odor worms) vs NeuroPAL -corr(AVA), per-neuron
-     Mann-Whitney U and the means of the 2D scatter (behavior_boxplots_stimulus.py,
-     scatter_2d_colormap.py)
-  5. cumulative variance explained by the first 10 PCs (cumulative_variance_explained.py)
+     Mann-Whitney U and the means of the 2D scatter
+  5. cumulative variance explained by the first 10 PCs
 
 Needs the per-worm results: run scripts/compute_correlations.py first (or they are
 computed here on first use). Outputs go to results/fig4_5_correlations/.

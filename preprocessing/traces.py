@@ -12,9 +12,9 @@ Immobilized (one channel per run):
 
 The defaults (``FREELY_MOVING_DEFAULTS``, ``IMMOBILIZED_DEFAULTS``) are the
 settings used for the released data and the paper; each run's settings are
-stored in the files' ``analysis_params``. The functions reproduce the lab's
-original code step for step, including its edge cases (noted in the
-docstrings), so that the defaults give back the released traces.
+stored in the files' ``analysis_params``. With the defaults the functions
+give back the released traces exactly, including their edge cases (noted in
+the docstrings).
 
 Edge padding (freely moving): many neurons are first tracked a few frames
 after the recording starts or last tracked a few frames before it ends. The
@@ -92,7 +92,7 @@ def debleach(traces, time, params=None, maxfev=None):
 
     ``params`` (N, 3) are the curves to use, e.g. the ``bleach_params`` stored
     with the released data; when None they are fitted (``fit_bleaching``).
-    Columns without data become 0, as in the original code.
+    Columns without data become 0.
 
     Refitting is not exactly reproducible across machines: for some slowly
     bleaching neurons the fit is poorly conditioned and ``curve_fit`` ends on
@@ -129,13 +129,12 @@ def interpolate(traces, time, fill_value=np.nan, per_column_bounds=False):
     """Linearly interpolate over NaNs in each column (T, N).
 
     ``fill_value`` sets the values before the first / after the last finite
-    sample: NaN, or 'bounds' to hold the edge values. In the original code
-    'bounds' is resolved from the first column that has data and then reused
-    for every later column, so every later column is padded with that
-    column's edge values. In the freely moving data that first column is the
+    sample: NaN, or 'bounds' to hold the edge values. By default (as for the
+    released traces) 'bounds' is resolved from the first column that has data
+    and then reused for every later column, so every later column is padded
+    with that column's edge values. In the freely moving data that first column is the
     placeholder point (column 0), which is 0 after debleaching, so all neurons
-    are padded with 0. This is reproduced by default (it is how the released
-    traces were made); ``per_column_bounds=True`` holds each column's own
+    are padded with 0. ``per_column_bounds=True`` holds each column's own
     edge values instead.
     """
     traces = np.array(traces, dtype=float)
